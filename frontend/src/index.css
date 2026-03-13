@@ -1,0 +1,61 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply m-0 min-h-screen font-body text-ink;
+    background:
+      radial-gradient(circle at 85% 10%, rgba(255, 123, 84, 0.22), transparent 30%),
+      radial-gradient(circle at 10% 80%, rgba(0, 136, 167, 0.18), transparent 35%),
+      linear-gradient(160deg, #eff8fb 0%, #f7f5ef 45%, #eef2f6 100%);
+    animation: breathe 8s ease-in-out infinite alternate;
+  }
+
+  #root {
+    @apply min-h-screen;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-ink-deep;
+  }
+
+  p {
+    @apply m-0;
+  }
+
+  a {
+    @apply text-[#1d4d63];
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-full bg-gradient-to-r from-[#0088a7] to-[#1d4d63] px-4 py-2 font-bold text-white no-underline transition duration-150 ease-out hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(29,77,99,0.3)] disabled:cursor-wait disabled:opacity-70;
+  }
+
+  .btn-subtle {
+    @apply inline-flex items-center justify-center rounded-full border border-line bg-white px-4 py-2 font-bold text-ink-deep no-underline;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center rounded-full bg-gradient-to-r from-[#c1121f] to-[#9e1d28] px-4 py-2 font-bold text-white no-underline;
+  }
+
+  .field-control {
+    @apply w-full rounded-xl border border-line bg-white px-3 py-2 font-body text-ink outline-none transition focus:border-[#0088a7] focus:ring-2 focus:ring-[#0088a74d];
+  }
+}
+
+@keyframes breathe {
+  from {
+    background-position: 0% 0%, 100% 100%, 0% 0%;
+  }
+  to {
+    background-position: 4% 2%, 96% 98%, 0% 0%;
+  }
+}
